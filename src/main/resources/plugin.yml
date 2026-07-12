@@ -1,0 +1,17 @@
+name: NickAmulet
+version: '1.0.0'
+main: com.example.nickamulet.NickAmuletPlugin
+api-version: '1.21'
+author: YourName
+description: Hides a player's nametag (in-world and on the tab list) and shows "AmuletAssassin" instead.
+
+commands:
+  nickamulet:
+    description: Hides your nametag and shows AmuletAssassin instead.
+    usage: /nickamulet
+    permission: nickamulet.use
+
+permissions:
+  nickamulet.use:
+    description: Allows use of /nickamulet
+    default: op
