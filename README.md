@@ -4,8 +4,10 @@ A Paper 1.21.8 plugin. Running `/nickamulet` in-game:
 
 - Hides the player's nametag (both floating above their head, and on the tab list — the tab list name is replaced rather than hidden, since Minecraft doesn't support a truly blank tab entry).
 - Sets their tab list name to **AmuletAssassin**.
+- Shows **AmuletAssassin** as the sender name in chat messages.
+- Shows "AmuletAssassin joined/left the game" instead of their real name when they connect or disconnect (this also reapplies correctly if they log out and back in while still nicked).
 - Only usable by server operators (enforced two ways: the `nickamulet.use` permission defaults to `op` in `plugin.yml`, and the code double-checks `player.isOp()`).
-- Running the command again toggles it back off (restores the real name).
+- Running the command again toggles it back off (restores the real name everywhere).
 
 ## Why you're building this yourself
 
@@ -55,4 +57,6 @@ You need **JDK 21** and **Maven** installed.
 - `pom.xml` — Maven build config, pulls in the Paper 1.21.8 API.
 - `src/main/resources/plugin.yml` — plugin metadata, command registration, permission (`default: op`).
 - `src/main/java/com/example/nickamulet/NickAmuletPlugin.java` — plugin entry point.
-- `src/main/java/com/example/nickamulet/NickAmuletCommand.java` — the actual `/nickamulet` logic.
+- `src/main/java/com/example/nickamulet/NickAmuletCommand.java` — the `/nickamulet` command logic.
+- `src/main/java/com/example/nickamulet/NickAmuletUtil.java` — shared helper for the hidden-nametag team/state.
+- `src/main/java/com/example/nickamulet/NickAmuletListener.java` — reapplies the fake name in chat, and on join/quit messages.

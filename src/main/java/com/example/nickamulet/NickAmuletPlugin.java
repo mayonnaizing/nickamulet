@@ -8,6 +8,7 @@ public final class NickAmuletPlugin extends JavaPlugin {
     public void onEnable() {
         NickAmuletCommand command = new NickAmuletCommand();
         this.getCommand("nickamulet").setExecutor(command);
+        getServer().getPluginManager().registerEvents(new NickAmuletListener(), this);
         getLogger().info("NickAmulet enabled.");
     }
 
